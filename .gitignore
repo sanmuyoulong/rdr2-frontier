@@ -14,6 +14,8 @@
 !/tools/
 /tools/*
 !/tools/backup.ps1
+!/tools/launch.ps1
+!/tools/shortcut.ps1
 !/tools/build.ps1
 !/tools/test-core.ps1
 !/tools/natives.cjs
@@ -22,6 +24,8 @@
 /tests/*
 !/tests/catalog.cjs
 !/tests/layout.ps1
+!/tests/launch.ps1
+!/tests/scenery.cpp
 !/tests/loader.cpp
 !/tests/loader.ps1
 !/tests/ui.cpp
@@ -30,6 +34,7 @@
 !/docs/
 /docs/*
 !/docs/menu.png
+!/docs/exploration.md
 !/dist/
 /dist/*
 !/dist/Frontier.asi
@@ -46,4 +51,7 @@ PRDR*
 *.dll
 *.exe
 *.csv
+*.zip
+*.lnk
+*.dat
 .env*

@@ -39,13 +39,17 @@ bool down(int v) {return (GetAsyncKeyState(v)&0x8000)!=0;}
 void run() {
     if(!compatible()){for(;;)scriptWait(1000);}
     frontier::Menu menu{};
+    menu.journal.openLocal();
     frontier::Keyboard keyboard{};
     for(;;){
-        const bool focused=foreground() && !down(VK_MENU) && !down(VK_CONTROL);
+        const bool focused=foreground();
+        const bool ctrl=down(VK_CONTROL);
+        const bool controls=focused && !down(VK_MENU) && !ctrl;
         const auto now=GetTickCount64();
-        menu.advance(keyboard.poll(focused,down),now,focused);
-        if(focused)frontier::ui::draw(menu,now);
-        scriptWait(menu.open() || menu.toast.msg ? 0 : 15);
+        if(!controls && menu.open())menu.close();
+        menu.advance(keyboard.poll(controls,down),now,focused,ctrl && down(VK_F8));
+        if(controls)frontier::ui::draw(menu,now);
+        scriptWait(menu.open() || menu.toast.msg || menu.scenery.active() ? 0 : 15);
     }
 }
 }

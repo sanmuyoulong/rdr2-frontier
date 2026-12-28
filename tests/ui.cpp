@@ -77,7 +77,7 @@ void menus(){
     m.advance(accept,50,true);m.advance({},60,true);m.advance(hold,70,true);
     m.advance(hold,1070,true);m.advance(hold,1170,true);
     CHECK(m.toast.ok && !m.open() && calls(n::CREATE_PICKUP)==1);
-    m=startAt(3); CHECK(m.page==Page::Guide);
+    m=startAt(5); CHECK(m.page==Page::Guide);
     m.advance(accept,50,true);CHECK(!m.confirm);
     m.advance(backKey,60,true); CHECK(m.page==Page::Home);
     m.advance({},30061,true);CHECK(!m.open());noSpawn();
@@ -196,18 +196,32 @@ void drawCommands(){
     });
     auto snap=[&](Menu& m){++frame;ui::draw(m,1500);};
     Menu m;
-    for(Page p:{Page::Home,Page::Horses,Page::Bags,Page::Hides,Page::Guns,Page::Guide}){
+    m.journal.ready=true;
+    for(Page p:{Page::Home,Page::Ambience,Page::Clock,Page::Weather,Page::Sections,Page::Trails,Page::Entry,Page::Horses,Page::Bags}){
         m.page=p;
+        if(p==Page::Ambience){m.scenery.rate=2;m.scenery.sky=7;m.scenery.expires=266500;}
+        if(p==Page::Entry)m.depth=1;
         snap(m);
     }
-    for(Page p:{Page::Horses,Page::Hides,Page::Guns}){
+    m.page=Page::Guide;snap(m);
+    for(Page p:{Page::Horses,Page::Hides,Page::Guns,Page::Weather,Page::Clock}){
         m.page=p;m.confirm=true;m.heldSince=1000;m.released=true;snap(m);
         m.resetConfirm();
     }
-    for(Page p:{Page::Horses,Page::Bags,Page::Hides,Page::Guns}){
+    for(Page p:{Page::Home,Page::Horses,Page::Bags,Page::Hides,Page::Guns,Page::Ambience,Page::Clock,Page::Weather,Page::Sections}){
         m.page=p;
         for(int i=0;i<m.size();i++){m.cursor()=i;snap(m);}
     }
+    for(int i=0;i<countOf(trails);++i){
+        m.section=i/perSection;m.trail=i%perSection;
+        m.page=Page::Trails;snap(m);
+        m.page=Page::Entry;
+        for(m.depth=0;m.depth<3;++m.depth)snap(m);
+        m.journal.bits|=1u<<i;snap(m);
+    }
+    m.page=Page::Sections;snap(m);
+    m.page=Page::Entry;m.noteFailed=true;m.depth=2;snap(m);
+    m.journal.ready=false;snap(m);
     m={};m.page=Page::Horses;m.confirm=true;
     m.world.load.ped=player;m.world.load.req=horse;
     m.world.search.initialized=true;m.world.search.tested=32;snap(m);

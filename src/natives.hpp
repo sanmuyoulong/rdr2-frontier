@@ -2,6 +2,7 @@
 #pragma once
 #include "hook.hpp"
 namespace n {
+inline void CLEAR_OVERRIDE_WEATHER() { return sh::call<void>(0x80A398F16FFE3CC3ULL); }
 inline int CREATE_PED(Hash a0, float a1, float a2, float a3, float a4, int a5, int a6, int a7, int a8) { return sh::call<int>(0xD49F9B0955C367DEULL, a0, a1, a2, a3, a4, a5, a6, a7, a8); }
 inline int CREATE_PICKUP(Hash a0, float a1, float a2, float a3, int a4, int a5, int a6, Hash a7, int a8, float a9, Slot a10) { return sh::call<int>(0xFBA08C503DD5FA58ULL, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10); }
 inline void DELETE_PED(int* a0) { return sh::call<void>(0xCC0EF140F99365C5ULL, a0); }
@@ -22,6 +23,7 @@ inline int GET_MISSION_FLAG() { return sh::call<int>(0xB15CD1CF58771DE1ULL); }
 inline Vec3 GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(int a0, float a1, float a2, float a3) { return sh::call<Vec3>(0x1899F328B0E12848ULL, a0, a1, a2, a3); }
 inline Vec3 GET_PICKUP_COORDS(int a0) { return sh::call<Vec3>(0x225B8B35C88029B3ULL, a0); }
 inline int GET_PLAYER_WANTED_LEVEL(int a0) { return sh::call<int>(0xABC532F9098BFD9DULL, a0); }
+inline int GET_RANDOM_EVENT_FLAG() { return sh::call<int>(0x924D54E5698AE3E0ULL); }
 inline int GET_WATER_HEIGHT_NO_WAVES(float a0, float a1, float a2, float* a3) { return sh::call<int>(0xDCF3690AA262C03FULL, a0, a1, a2, a3); }
 inline Hash GET_WEAPON_TYPE_FROM_PICKUP_TYPE(Hash a0) { return sh::call<Hash>(0x08F96CA6C551AD51ULL, a0); }
 inline int HAS_MODEL_LOADED(Hash a0) { return sh::call<int>(0x1283B8B89DD5D1B6ULL, a0); }
@@ -35,6 +37,7 @@ inline int IS_ENTITY_DEAD(int a0) { return sh::call<int>(0x7D5B1F88E7504BBAULL, 
 inline int IS_ENTITY_IN_WATER(int a0) { return sh::call<int>(0xDDE5C125AC446723ULL, a0); }
 inline int IS_ENTITY_ON_FIRE(int a0) { return sh::call<int>(0x1BD7C371CE257C3EULL, a0); }
 inline int IS_GAMEPLAY_CAM_RENDERING() { return sh::call<int>(0x8660EA714834E412ULL); }
+inline int IS_MINIGAME_IN_PROGRESS() { return sh::call<int>(0xF4D8BCD052E7EA1BULL); }
 inline int IS_MODEL_A_PED(Hash a0) { return sh::call<int>(0xC3F09DE9D6D17DDAULL, a0); }
 inline int IS_MODEL_IN_CDIMAGE(Hash a0) { return sh::call<int>(0xD6F3B6D7716CFF8EULL, a0); }
 inline int IS_MODEL_VALID(Hash a0) { return sh::call<int>(0x392C8D8E07B70EFCULL, a0); }
@@ -63,9 +66,12 @@ inline int IS_PLAYER_CONTROL_ON(int a0) { return sh::call<int>(0x7964097FCE4C244
 inline int IS_PLAYER_FREE_AIMING(int a0) { return sh::call<int>(0x936F967D4BE1CE9DULL, a0); }
 inline int IS_PLAYER_PLAYING(int a0) { return sh::call<int>(0xBFFB35986CAAE58CULL, a0); }
 inline int IS_PLAYER_SWITCH_IN_PROGRESS() { return sh::call<int>(0xED20CB1F5297791DULL); }
+inline int IS_PLAYER_TELEPORT_ACTIVE() { return sh::call<int>(0x085EEAEB8783FEB5ULL); }
 inline int IS_POINT_ON_ROAD(float a0, float a1, float a2, int a3) { return sh::call<int>(0x125BF4ABFC536B09ULL, a0, a1, a2, a3); }
 inline int IS_POSITION_OCCUPIED(float a0, float a1, float a2, float a3, int a4, int a5, int a6, int a7, int a8, Slot a9, int a10) { return sh::call<int>(0x825CA3ED43831015ULL, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10); }
 inline int IS_SCREEN_FADED_IN() { return sh::call<int>(0x37F9A426FBCF4AF2ULL); }
+inline int IS_SCREEN_FADING_IN() { return sh::call<int>(0x0CECCC63FFA2EF24ULL); }
+inline int IS_SCREEN_FADING_OUT() { return sh::call<int>(0x02F39BEFE7B88D00ULL); }
 inline int IS_WEAPON_VALID(Hash a0) { return sh::call<int>(0x937C71165CF334B3ULL, a0); }
 inline int MISSIONDATA_IS_VALID(Slot a0) { return sh::call<int>(0xE54DC27571D5EDC5ULL, a0); }
 inline int MISSIONDATA_WAS_COMPLETED(Hash a0) { return sh::call<int>(0xE54DC27571D5EDC4ULL, a0); }
@@ -90,6 +96,7 @@ inline void _BG_SET_TEXT_SCALE(float a0, float a1) { return sh::call<void>(0xA12
 inline int _DOES_META_PED_OUTFIT_EXIST_FOR_PED_MODEL(Hash a0, Hash a1) { return sh::call<int>(0xC0E880B7A441164DULL, a0, a1); }
 inline void _EQUIP_META_PED_OUTFIT_PRESET(int a0, int a1, int a2) { return sh::call<void>(0x77FF8D35EEC6BBC4ULL, a0, a1, a2); }
 inline int _GET_ANIMAL_IS_WILD(int a0) { return sh::call<int>(0x3B005FF0538ED2A9ULL, a0); }
+inline void _GET_FORCED_WEATHER(Hash* a0, Hash* a1) { return sh::call<void>(0xDD560ABEF5D3784CULL, a0, a1); }
 inline Hash _GET_MAP_ZONE_AT_COORDS(float a0, float a1, float a2, int a3) { return sh::call<Hash>(0x43AD8FC02B429D33ULL, a0, a1, a2, a3); }
 inline int _GET_PED_DAMAGED(int a0) { return sh::call<int>(0x6CFC373008A1EDAFULL, a0); }
 inline int _GET_PED_DAMAGE_CLEANLINESS(int a0) { return sh::call<int>(0x88EFFED5FE8B0B4AULL, a0); }
@@ -103,9 +110,11 @@ inline int _IS_META_PED_OUTFIT_REQUEST_VALID(int a0) { return sh::call<int>(0xB2
 inline int _IS_PED_IN_ANY_CONVERSATION(int a0, int a1) { return sh::call<int>(0x54B187F111D9C6F8ULL, a0, a1); }
 inline int _IS_PED_LEADING_HORSE(int a0) { return sh::call<int>(0xEFC4303DDC6E60D3ULL, a0); }
 inline int _IS_PICKUP_TYPE_VALID(Hash a0) { return sh::call<int>(0x007BD043587F7C82ULL, a0); }
+inline void _PAUSE_CLOCK_THIS_FRAME(int a0) { return sh::call<void>(0x568D998A9FF96774ULL, a0); }
 inline void _RELEASE_META_PED_OUTFIT_REQUEST(int a0) { return sh::call<void>(0x4592B8B9B0EF5F48ULL, a0); }
 inline int _REQUEST_META_PED_OUTFIT(Hash a0, Hash a1) { return sh::call<int>(0x13154A76CE0CF9ABULL, a0, a1); }
 inline void _SET_ANIMAL_IS_WILD(int a0, int a1) { return sh::call<void>(0xAEB97D84CDF3C00BULL, a0, a1); }
+inline void _SET_OVERRIDE_WEATHER(Hash a0) { return sh::call<void>(0xBE83CAE8ED77A94FULL, a0); }
 inline void _SET_PED_DAMAGED(int a0, int a1) { return sh::call<void>(0xDACE03C65C6666DBULL, a0, a1); }
 inline void _SET_PED_DAMAGE_CLEANLINESS(int a0, int a1) { return sh::call<void>(0x7528720101A807A5ULL, a0, a1); }
 inline void _SET_PED_QUALITY(int a0, int a1) { return sh::call<void>(0xCE6B874286D640BBULL, a0, a1); }

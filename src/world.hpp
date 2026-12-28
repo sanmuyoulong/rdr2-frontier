@@ -13,7 +13,8 @@ inline bool offline() {
            !n::NETWORK_IS_GAME_IN_PROGRESS() && !n::NETWORK_IS_SESSION_STARTED();
 }
 // No game writes on this path. A missing/invalid gate is never treated as completed.
-inline Guard inspect() {
+enum class Use { Menu, Roaming };
+inline Guard inspect(Use use=Use::Menu) {
     if(!offline() || n::GET_IS_LOADING_SCREEN_ACTIVE() || n::IS_PLAYER_SWITCH_IN_PROGRESS() ||
        n::IS_PAUSE_MENU_ACTIVE() || !n::IS_SCREEN_FADED_IN())return {};
     const int player=n::PLAYER_ID(), p=n::PLAYER_PED_ID();
@@ -35,11 +36,15 @@ inline Guard inspect() {
        n::IS_PLAYER_FREE_AIMING(player) || n::IS_PED_IN_COVER(p,false,false) ||
        n::IS_ENTITY_ON_FIRE(p) || n::IS_PED_HOGTIED(p) || n::IS_PED_LASSOED(p))
         return {p,"请先脱离战斗、瞄准或通缉"};
-    if(!n::IS_PED_ON_FOOT(p) || n::IS_PED_ON_MOUNT(p) || n::IS_PED_IN_ANY_VEHICLE(p,true) ||
+    // Only ongoing scenery effects may follow the player on foot or horseback.
+    // Opening the menu, starting an effect and placing anything still require a full stop.
+    const bool riding=use==Use::Roaming && n::IS_PED_ON_MOUNT(p);
+    if((!riding && (!n::IS_PED_ON_FOOT(p) || n::IS_PED_ON_MOUNT(p))) || n::IS_PED_IN_ANY_VEHICLE(p,true) ||
        n::_IS_PED_LEADING_HORSE(p) || n::IS_PED_USING_ANY_SCENARIO(p) ||
        n::IS_PED_CARRYING_SOMETHING(p) || n::IS_PED_GETTING_INTO_A_VEHICLE(p) ||
        n::IS_ENTITY_IN_WATER(p) || n::IS_PED_SWIMMING(p) || n::IS_PED_FALLING(p) ||
-       n::IS_PED_RAGDOLL(p) || n::IS_ENTITY_ATTACHED(p) || !n::IS_PED_STILL(p) ||
+       n::IS_PED_RAGDOLL(p) || (!riding && n::IS_ENTITY_ATTACHED(p)) ||
+       (use==Use::Menu && !n::IS_PED_STILL(p)) ||
        n::GET_INTERIOR_FROM_ENTITY(p)!=0)
         return {p,"请下马，在户外干地上站定"};
     if(auto r=spots::zone(n::GET_ENTITY_COORDS(p,true,true)))return {p,spots::explain[r].advice};
